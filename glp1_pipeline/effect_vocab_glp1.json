@@ -1,0 +1,88 @@
+{
+  "_about": "Drug-specific effect vocabulary for simple_symptom_finder.py (--vocab). The finder's parse rules are fixed; only these words change. For another drug, copy this file, edit the words, and pass it with --vocab. Words are lowercase; verbs and nouns are matched by spaCy lemma.",
+
+  "weight": {
+    "_about": "Weight change reported in numbers or as a change noun ('lost 40 pounds', 'down 30 lbs', 'went from 266 to 252', 'weight drop'). MedDRA has no terms with numbers, so these words are listed by hand.",
+
+    "llt_loss": "Weight decreased",
+    "llt_gain": "Weight increased",
+
+    "units": ["pound", "pounds", "lb", "lbs", "kg", "kgs", "kilo", "kilos", "kilogram",
+              "kilograms", "stone", "st"],
+    "nouns": ["weight"],
+
+    "loss_verbs": ["lose", "drop", "shed", "melt", "burn", "take", "knock"],
+    "gain_verbs": ["gain", "regain", "put", "pack", "add"],
+    "_particles": "verbs that only count with this particle: 'burn off', 'put on'",
+    "particles": {"burn": "off", "take": "off", "knock": "off", "put": "on", "pack": "on"},
+
+    "_amount_nouns": "'a lot of weight', 'a bit of weight': look through these to the weight noun",
+    "amount_nouns": ["lot", "bit", "ton", "amount", "chunk", "bunch"],
+
+    "_change_nouns": "'weight drop', 'reduction in weight': noun -> loss or gain",
+    "change_nouns": {"drop": "loss", "reduction": "loss", "decrease": "loss", "decline": "loss",
+                     "increase": "gain"},
+    "_reversal_verbs": "'reverse the weight gain' counts as loss",
+    "reversal_verbs": ["reverse", "undo", "counteract", "offset"],
+
+    "_direction_words": "'down 40 pounds', '40 lbs down', 'up 5 lbs'",
+    "down_words": ["down"],
+    "up_words": ["up"],
+
+    "_from_to": "'from 266 to 252': both numbers must be plausible body weights, and the window must contain a unit, a weight noun or one of from_to_cues (sw = starting weight, cw = current weight)",
+    "from_to_range": [80, 700],
+    "from_to_cues": ["from", "down", "sw", "cw"],
+
+    "_connectives": "small words the patterns are built around: 'a lot OF weight', 'drop IN weight', '266 TO 252', '30+ lbs' / '1-2 pounds'",
+    "of_words": ["of"],
+    "in_words": ["in"],
+    "to_words": ["to"],
+    "number_signs": ["+", "-"]
+  },
+
+  "eating": {
+    "_about": "How much the poster eats and how fast they get full ('can't eat as much', 'eating even less', 'getting fuller more quickly'). The amount word must belong to the eating verb itself, not to a food ('eat less sugar' is a diet).",
+
+    "llt_less": "Decreased appetite",
+    "llt_more": "Increased appetite",
+    "llt_full": "Early satiety",
+
+    "eat_verbs": ["eat"],
+    "_amounts": "amount words on the eat verb; less_words or a negated/unable eat -> llt_less, more_words -> llt_more, amount_words only count with a negation ('can't eat as much', 'not eating enough')",
+    "less_words": ["less", "little", "half", "fewer"],
+    "more_words": ["more", "lot"],
+    "amount_words": ["much", "enough"],
+    "unable_words": ["unable"],
+
+    "_full": "'full faster', 'get full quickly', 'fill up fast' -> llt_full; a comparative ('fuller') counts without a speed word",
+    "full_words": ["full"],
+    "fill_verbs": {"fill": "up"},
+    "speed_words": ["quickly", "quick", "fast", "faster", "quicker", "sooner", "soon", "easily",
+                    "early", "rapidly"]
+  },
+
+  "direction": {
+    "_about": "A change in a normal function: 'no appetite' -> Decreased appetite, 'hungrier' -> Increased appetite, 'all her cravings (gone)' -> Decreased appetite. The MedDRA term is found by putting a direction word in front of or after the symptom word and looking the phrase up in MedDRA and UMLS strings.",
+
+    "dec_words": ["decreased", "reduced", "loss of", "lack of", "lost", "poor", "no",
+                  "suppressed", "absent"],
+    "inc_words": ["increased", "excessive"],
+    "_swap": "a term in the other direction is turned around: 'Increased appetite' -> 'Decreased appetite'",
+    "swap": {"increased": "decreased", "decreased": "increased"},
+    "_cues": "what marks a decrease in the post: a negation, these words on the symptom ('less hungry'), 'not as hungry', or a reducing verb ('curb my appetite'); an increase: a comparative ('hungrier') or 'more'",
+    "less_words": ["less", "fewer", "little"],
+    "as_words": ["as"],
+    "more_words": ["more"],
+    "reducing_verbs": ["curb", "suppress", "reduce", "kill", "decrease", "lower", "dull", "lose"],
+    "_term_words": "a MedDRA term that already names a direction is left alone",
+    "term_words": ["increase", "decrease"]
+  },
+
+  "indication": {
+    "_about": "Used by drug_attribution.py, not the finder: MedDRA PTs of the conditions the drug is prescribed for. A candidate coded to one of them is the reason the drug is taken, not an effect of it, unless it reports a change (weight / eating / direction pass, or an 'increased'/'decreased' term).",
+    "_pts": "labelled indications (type 2 diabetes, obesity / overweight) and the common off-label ones (insulin resistance, prediabetes, PCOS, metabolic syndrome)",
+    "pts": ["Diabetes mellitus", "Type 2 diabetes mellitus", "Obesity", "Overweight",
+            "Insulin resistance", "Insulin resistant diabetes", "Glucose tolerance impaired",
+            "Polycystic ovaries", "Metabolic syndrome"]
+  }
+}
