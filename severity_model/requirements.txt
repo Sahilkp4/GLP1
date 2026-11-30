@@ -1,0 +1,7 @@
+# Tested 2026-11-29 on Python 3.11, RTX 3060 (8 GB), CUDA 13
+torch>=2.5          # with CUDA; tested 2.14.1+cu130
+transformers>=4.46  # tested 5.24.1
+pandas>=2.0
+numpy>=1.26
+scikit-learn>=1.3
+scipy>=1.10

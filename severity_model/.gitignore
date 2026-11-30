@@ -1,0 +1,6 @@
+# checkpoints (~500 MB each) and run logs
+runs/
+*.log
+# regenerable with weak_labels.py
+data/silver_*.csv
+__pycache__/
